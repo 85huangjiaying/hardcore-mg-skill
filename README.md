@@ -42,7 +42,7 @@
 ### 1. 获取 Skill
 
 ```bash
-git clone https://github.com/tinajin2026/hardcore-mg-skill.git
+git clone https://github.com/85huangjiaying/hardcore-mg-skill.git
 cd hardcore-mg-skill
 ```
 
