@@ -1,0 +1,10 @@
+hardcore-mg-skill
+=================
+
+来源：~/Documents/Codex/2026-09-22/new-chat/outputs/documentary-mg-generator
+版本：2026-09-22（SKILL.md 内部 name 为 hardcore-mg-skill）
+许可：PolyForm Noncommercial 1.0.0；此前 MIT 版本的权利见 NOTICE.md。
+用途：把中文/英文稿件编译成 MiniMax H3 可执行的 4–15 秒 MG 导演方案、逐镜/微时间拍、五层画面、原生 Prompt 和 API 请求体。
+边界：只做策划与校验，不调用 MiniMax API、不消耗额度、不生成成片。
+内容：SKILL.md、references/、schemas/、scripts/、templates/、agents/、examples/、README、LICENSE、NOTICE。
+安装：解压后把 hardcore-mg-skill 文件夹放到 ~/.codex/skills/ 下。
