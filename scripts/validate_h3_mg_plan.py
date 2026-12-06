@@ -165,8 +165,8 @@ class PlanValidator:
         for key, expected_value in expected.items():
             if project.get(key) != expected_value:
                 self.error(f"{path}.{key}", f"must equal {expected_value!r}")
-        if project.get("resolution") not in {"768P", "2K"}:
-            self.error(f"{path}.resolution", "must be 768P or 2K")
+        if project.get("resolution") not in {"480P", "768P", "2K"}:
+            self.error(f"{path}.resolution", "must be 480P, 768P or 2K")
         if project.get("aspect_ratio") not in RATIOS:
             self.error(f"{path}.aspect_ratio", "unsupported H3 ratio")
         return project

@@ -12,7 +12,7 @@
 
 ## 已核验事实
 
-核验日期：2026-08-24。只把以下 MiniMax 一手来源当作接口事实：
+核验日期：2026-12-06（本次复核有效期至 2027-01-05）。只把以下 MiniMax 一手来源当作接口事实：
 
 - [Create H3-Context-IR Task](https://platform.minimax.io/docs/api-reference/video-generation-v2-h3-context-ir)
 - [Create Video Generation Task](https://platform.minimax.io/docs/api-reference/video-generation-v2-create)
@@ -27,13 +27,15 @@
 | model | `MiniMax-H3` |
 | duration | 4–15 秒整数 |
 | output fps | 24 FPS |
-| resolution | `768P` 或 `2K` |
+| resolution | `480P` / `768P` / `2K`（MiniMax-H3） |
 | ratio | `21:9` `16:9` `4:3` `1:1` `3:4` `9:16`；部分模式可 `adaptive` |
 | output audio | 32 kHz stereo |
 | Context-IR endpoint | `POST /v2/h3_context_ir`，只返回增强 Prompt，不生成视频 |
 | generation endpoint | `POST /v2/video_generation` |
 
 不要在 Skill 内写入 API Key。只有用户明确要求并授权实际生成时，才从进程环境读取凭证；策划任务只输出请求体。
+
+同系列变体（仅生成端点 `/v2/video_generation`，Context-IR 仍只有 `MiniMax-H3`）：`MiniMax-H3-Lite`（480P/768P，4–15 秒，无 2K）、`MiniMax-H3-Max` / `MiniMax-H3-Max-Turbo`（480P/768P，5–15 秒，不支持 4 秒，无 2K）、`MiniMax-H3-MG`（768P/2K，4–15 秒）、`MiniMax-H3-NC`（480P/768P，4–15 秒）、`MiniMax-H3-Highspeed`（本次复核未单独记录其时长与分辨率上限）。本 skill 默认只出 `MiniMax-H3` 的 plan；如需更快/更便宜或画质更高的变体，以生成端点官方文档为准。
 
 ## 模式路由
 
@@ -236,3 +238,5 @@ MiniMax H3 是快速变化的外部接口。发生任一情况时必须重新打
 - MiniMax 发布 H3 新 checkpoint、Context-IR 新格式或 Prompt Guide 新 revision。
 
 复核后先更新本页和验证器，再生成请求；不要在单个项目里临时绕开合同。
+
+2026-12-06 复核说明：本次复核打开了 Context-IR 页、生成页与 base-mode Prompt Guide 三页官方文档；Ref2VA Prompt Guide 本次未重读。生成页未再出现“输出 24 FPS、音频 32 kHz stereo”的字样，本次未在官方 API 页上找到对应字段，下次生成前以生成页或实际返回为准。
